@@ -1,0 +1,48 @@
+services:
+
+# BITBUCKET
+  bitbucket:
+    build:
+      context: .
+      dockerfile: images/Dockerfile.bitbucket
+    image: bitbucket
+    container_name: bitbucket
+    networks:
+        - deployment_process
+    ports:
+        - "7990:7990"
+        - "7999:7999"
+    volumes:
+        - bitbucket_data:/var/atlassian/application-data/bitbucket
+    environment:
+        JVM_MINIMUM_MEMORY: 2G
+        JVM_MAXIMUM_MEMORY: 4G
+    restart: unless-stopped
+
+  # JENKINS
+  jenkins:
+    build:
+      context: .
+      dockerfile: images/Dockerfile.jenkins
+    image: jenkins
+    container_name: jenkins
+    networks:
+        - deployment_process
+    ports:
+        - "8080:8080"
+        - "50000:50000"
+    volumes:
+        - jenkins_data:/var/jenkins_home
+    restart: unless-stopped
+
+
+networks:
+  deployment_process:
+    external: true
+    
+volumes:
+  jenkins_data:
+    external: true
+  bitbucket_data:
+    external: true
+

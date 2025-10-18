@@ -1,0 +1,3 @@
+# Dockerfile.bitbucket — mínimo
+FROM atlassian/bitbucket:latest
+# Expondrá 7990 (HTTP) y 7999 (SSH) por defecto

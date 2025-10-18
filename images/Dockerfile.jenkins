@@ -1,0 +1,6 @@
+# Dockerfile — mínimo y limpio
+FROM jenkins/jenkins:lts-jdk17
+
+# El base ya corre como usuario 'jenkins' y expone 8080/50000.
+# No tocamos setup wizard: lo completarás en el primer arranque.
+USER jenkins
